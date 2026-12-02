@@ -9,7 +9,8 @@ const projects = [
     { title: "POLÍTICA DESENV. RURAL", url: "https://sumer-seplan.github.io/QGIS_POLI_DES_RURAL/", imgFile: "politica_desv_rural.png" },
     { title: "MAPA DE TURISMO DO PIAUÍ", url: "https://sumer-seplan.github.io/QGIS_TURISMO/", imgFile: "turismo_pi.png" },
     { title: "GEOELÉTRICO DE SERGIPE", url: "https://sumer-seplan.github.io/QGIS_ENERGIA_SE", imgFile: "energia_se.png" },
-    { title: "MINERAÇÃO DE SERGIPE", url: "https://sumer-seplan.github.io/QGIS_MINERACAO_SE/", imgFile: "mineracao_se.png" }
+    { title: "MINERAÇÃO DE SERGIPE", url: "https://sumer-seplan.github.io/QGIS_MINERACAO_SE/", imgFile: "mineracao_se.png" },
+    { title: "LEVANTAMENTO SGB — EM CONSTRUÇÃO", url: "https://levantamentosgb.netlify.app/", imgFile: "mineracao_pi.png", highlight: true }
 ];
 
 const leftStack = document.getElementById('left-stack');
@@ -26,6 +27,9 @@ function renderTabs() {
     projects.forEach((project, index) => {
         const btn = document.createElement('div');
         btn.className = 'tab-button';
+        if (project.highlight) {
+            btn.classList.add('tab-highlight');
+        }
         
         if (index === currentIndex) {
             btn.classList.add('active');
