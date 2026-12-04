@@ -10,7 +10,8 @@ const projects = [
     { title: "MAPA DE TURISMO DO PIAUÍ", url: "https://sumer-seplan.github.io/QGIS_TURISMO/", imgFile: "turismo_pi.png" },
     { title: "GEOELÉTRICO DE SERGIPE", url: "https://sumer-seplan.github.io/QGIS_ENERGIA_SE", imgFile: "energia_se.png" },
     { title: "MINERAÇÃO DE SERGIPE", url: "https://sumer-seplan.github.io/QGIS_MINERACAO_SE/", imgFile: "mineracao_se.png" },
-    { title: "LEVANTAMENTO SGB — EM CONSTRUÇÃO", url: "https://levantamentosgb.netlify.app/", imgFile: "mineracao_pi.png", highlight: true }
+    { title: "LEVANTAMENTO SGB — EM CONSTRUÇÃO", url: "https://levantamentosgb.netlify.app/", imgFile: "mineracao_pi.png", highlight: true },
+    { title: "PEEPI PIAUÍ — EM CONSTRUÇÃO", url: "https://magnificent-fox-2c384a.netlify.app/", imgFile: "energia_pi.png", highlight: true }
 ];
 
 const leftStack = document.getElementById('left-stack');
