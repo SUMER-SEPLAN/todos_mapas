@@ -45,7 +45,20 @@ function renderTabs() {
             rightStack.appendChild(btn);
         }
     });
+
+    // Garante que a aba ativa fique sempre visível no container esquerdo
+    leftStack.scrollLeft = leftStack.scrollWidth;
 }
+
+// Permite rolar horizontalmente os containers de abas com a rodinha do mouse no desktop
+[leftStack, rightStack].forEach((container) => {
+    container.addEventListener('wheel', (e) => {
+        if (window.innerWidth > 768 && container.scrollWidth > container.clientWidth && e.deltaY !== 0) {
+            e.preventDefault();
+            container.scrollLeft += e.deltaY;
+        }
+    }, { passive: false });
+});
 
 function updateSelection(index) {
     if (index === currentIndex) return;
