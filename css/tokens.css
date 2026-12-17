@@ -1,0 +1,62 @@
+/* ============================================================================
+   DESIGN SYSTEM TOKENS — PROJETOS DIGITAIS SUMER (NÍVEL 3)
+   Ritmo arquitetural Claro <-> Escuro · Acento Energético Único (Âmbar Solar)
+   ============================================================================ */
+:root {
+  /* Institucional Piauí / SEPLAN (Barra Superior — padrão PEEPI_dashboard) */
+  --azul-piaui: #0b4ea2;
+  --azul-piaui-profundo: #062b5f;
+  --azul-piaui-nevoa: #dce8f7;
+
+  /* Superfícies Claras (Estúdio Editorial) */
+  --light-bg: #f5f4f0;
+  --light-surface: #ffffff;
+  --light-muted: #eceae2;
+  --light-border: rgba(11, 18, 32, 0.10);
+  --light-border-strong: rgba(11, 18, 32, 0.18);
+  --light-ink: #0b1220;
+  --light-ink-soft: #475569;
+  --light-ink-faint: #788496;
+
+  /* Superfícies Escuras (Estúdio Cinema & Sala de Controle Energética) */
+  --dark-bg: #0b1018;
+  --dark-bg-alt: #0f1622;
+  --dark-surface: #131c2b;
+  --dark-surface-hover: #192437;
+  --dark-glass: rgba(13, 20, 32, 0.82);
+  --dark-border: rgba(255, 255, 255, 0.10);
+  --dark-border-strong: rgba(255, 255, 255, 0.18);
+  --dark-ink: #f8fafc;
+  --dark-ink-soft: #9fb0c7;
+  --dark-ink-faint: #677a94;
+
+  /* Acento Disciplinado — Energia Solar / Transição Energética */
+  --energy-amber: #e59a24;
+  --energy-amber-bright: #f5be1a;
+  --energy-amber-glow: rgba(229, 154, 36, 0.22);
+  --energy-emerald: #10b981;
+  --energy-sky: #38bdf8;
+
+  /* Tipografia Editorial + Técnica */
+  --font-seplan: 'Rawline', 'Raleway', 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Montserrat', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Espaçamento, Grid e Raios Arquiteturais */
+  --container-max: 1360px;
+  --studio-max: 1520px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Transições & Elevação */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 12px 32px rgba(11, 18, 32, 0.08);
+  --shadow-cinema: 0 28px 70px rgba(0, 0, 0, 0.48);
+  --shadow-glass: 0 16px 40px rgba(0, 0, 0, 0.35);
+
+  color-scheme: light;
+}

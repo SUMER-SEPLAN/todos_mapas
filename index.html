@@ -1,38 +1,676 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mapas Interativos</title>
-    <link rel="icon" href="imagens/dados_pi.png" type="image/png">
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projetos Digitais SUMER · Mapas Interativos, BI &amp; Energia — SEPLAN-PI</title>
+  <meta name="description" content="Hub oficial de projetos digitais da Superintendência de Mineração e Energias Renováveis (SUMER / SEPLAN-PI): mapas WebGIS interativos, painéis Power BI, status de entregas, panorama energético e notícias.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <!-- Hairline vertical de progresso de leitura -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
 
-    <div id="bg-layer" class="background-full"></div>
-    
-    <div class="floating-console">
-        
-        <div id="left-stack" class="stack-container left"></div>
+  <!-- Sub-navegação Editorial Sticky -->
+  <nav id="portal-subnav" class="portal-subnav" aria-label="Navegação do portal">
+    <div class="wrap wrap--studio portal-subnav__inner">
+      <div class="portal-subnav__tag">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Observatório Digital · Energia &amp; Mineração
+      </div>
 
-        <main id="map-area">
-            <button id="btn-fullscreen" onclick="toggleFullscreen()" title="Tela Cheia">
-                <svg id="icon-expand" viewBox="0 0 24 24" width="24" height="24">
-                    <path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-                </svg>
-                <svg id="icon-compress" viewBox="0 0 24 24" width="24" height="24" style="display: none;">
-                    <path fill="currentColor" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
-                </svg>
+      <div id="subnav-links" class="portal-subnav__links">
+        <a href="#estudio-mapas" class="portal-subnav__link is-active">
+          Mapas Interativos <span class="portal-subnav__count" id="nav-maps-count">12</span>
+        </a>
+        <a href="#paineis-bi" class="portal-subnav__link">Power BI &amp; Portais</a>
+        <a href="#acompanhamento" class="portal-subnav__link">Status dos Projetos</a>
+        <a href="#panorama-energia" class="portal-subnav__link">Panorama Energético</a>
+        <a href="#midia-noticias" class="portal-subnav__link">Notícias &amp; Vídeos</a>
+      </div>
+
+      <div class="portal-subnav__actions" style="display:flex;align-items:center;gap:8px;">
+        <button type="button" id="btn-quick-fullscreen" class="mag-btn mag-btn--amber mag-btn--sm">
+          Mapa em Tela Cheia ↗
+        </button>
+        <button type="button" id="btn-mobile-nav" class="portal-subnav__menu-btn" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =======================================================================
+         2. HERO EDITORIAL ENERGÉTICO (CLARO ARQUITETURAL + REDE ELÉTRICA PIAUÍ)
+         ======================================================================= -->
+    <section id="inicio" class="hero">
+      <div class="hero__watermark" aria-hidden="true">ENERGIA PIAUÍ</div>
+
+      <div class="wrap">
+        <div class="hero__grid">
+          <div id="hero-copy" class="hero__copy">
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              SEPLAN-PI · Superintendência de Mineração e Energias Renováveis
+            </div>
+
+            <h1 class="hero__title">
+              Inteligência
+              <span class="hero__title-outline">Energética</span>
+              do Piauí<span class="hero__title-dot">.</span>
+            </h1>
+
+            <p class="hero__lead">
+              Central interativa de acompanhamento das entregas digitais da SUMER — reunindo
+              <strong>12 mapas WebGIS georreferenciados</strong>, painéis analíticos em Power BI,
+              plataformas regulatórias e o monitoramento transparente da transição energética e mineral nos 224 municípios piauienses.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#estudio-mapas" class="mag-btn mag-btn--primary">
+                Explorar Mapas Interativos →
+              </a>
+              <a href="#acompanhamento" class="mag-btn mag-btn--outline">
+                <span>Status dos Projetos (<span id="hero-total-projects">21</span>) ↗</span>
+              </a>
+            </div>
+
+            <div class="hero__kpis" aria-label="Indicadores de destaque">
+              <div class="hero__kpi">
+                <strong>99,76%</strong>
+                <span>Matriz elétrica renovável</span>
+              </div>
+              <div class="hero__kpi">
+                <strong>12 Mapas</strong>
+                <span>WebGIS em destaque</span>
+              </div>
+              <div class="hero__kpi">
+                <strong>107%</strong>
+                <span>Suficiência energética PI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Palco Interativo da Rede Energética do Estado do Piauí -->
+          <div id="hero-stage" class="hero__stage" aria-label="Visualização interativa da rede energética renovável do Piauí">
+            <div class="hero__stage-grid" aria-hidden="true"></div>
+            <canvas id="energy-grid-canvas" aria-hidden="true"></canvas>
+
+            <div class="hero__stage-header">
+              <span class="hero__stage-badge">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                REDE RENOVÁVEL · PIAUÍ
+              </span>
+              <span class="hero__stage-coords">05°05'S · 42°48'W · SIN</span>
+            </div>
+
+            <div class="telemetry-chip telemetry-chip--tl">
+              <div class="telemetry-chip__kicker">● GERAÇÃO LIMPA · PEEPI</div>
+              <strong>7,97 GW</strong>
+              <small>~4,4 GW Eólica · ~2,1 GW Solar · 806 MW GD</small>
+            </div>
+
+            <div class="hero__stage-dock">
+              <a href="#estudio-mapas" class="telemetry-chip telemetry-chip--bl" id="chip-open-geoeletrico">
+                <div class="telemetry-chip__kicker">● ACESSO DIRETO</div>
+                <strong>Mapa Geoelétrico ↗</strong>
+                <small>101 subestações · 126 mil km</small>
+              </a>
+
+              <div class="telemetry-chip telemetry-chip--br">
+                <div class="telemetry-chip__kicker">● BEEPI 2025</div>
+                <strong>16.708 GWh</strong>
+                <small>Energia limpa exportada ao SIN</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. ESTÚDIO CINEMA ESCURO — MAPAS INTERATIVOS EM MÁXIMA VISIBILIDADE
+         ======================================================================= -->
+    <section id="estudio-mapas" class="studio-section" data-dark-zone>
+      <div class="wrap wrap--studio">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow eyebrow--dark">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              ESTÚDIO GEOESPACIAL · VISUALIZADOR INTERATIVO
+            </div>
+            <h2 class="section-title">
+              Mapas Interativos. <span class="section-title__muted">Território em tempo real.</span>
+            </h2>
+            <p class="section-sub">
+              Navegue pelos mapas WebGIS da SUMER em destaque ou alterne para os painéis Power BI e portais digitais no mesmo menu — com modo tela cheia, cópia do link original, compartilhamento e status atualizado.
+            </p>
+          </div>
+        </div>
+
+        <!-- Barra de Modos, Busca e Navegação Anterior / Próximo -->
+        <div class="studio-controls">
+          <div class="studio-modes" role="tablist" aria-label="Filtrar tipo de projeto no estúdio">
+            <button type="button" class="mode-tab is-active" data-mode="mapa" role="tab" aria-selected="true">
+              Mapas Interativos <span class="mode-tab__badge" id="count-mode-mapa">12</span>
             </button>
+            <button type="button" class="mode-tab" data-mode="powerbi" role="tab" aria-selected="false">
+              Painéis Power BI <span class="mode-tab__badge" id="count-mode-powerbi">5</span>
+            </button>
+            <button type="button" class="mode-tab" data-mode="portal" role="tab" aria-selected="false">
+              Portais &amp; Sistemas <span class="mode-tab__badge" id="count-mode-portal">4</span>
+            </button>
+            <button type="button" class="mode-tab" data-mode="todos" role="tab" aria-selected="false">
+              Todos os Projetos <span class="mode-tab__badge" id="count-mode-todos">21</span>
+            </button>
+          </div>
 
-            <iframe id="map-frame" name="map-frame" src="" frameborder="0"></iframe>
-        </main>
+          <div class="studio-tools-right">
+            <div class="studio-search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="studio-search-input" placeholder="Buscar mapa ou painel..." aria-label="Buscar projeto no estúdio">
+            </div>
 
-        <div id="right-stack" class="stack-container right"></div>
+            <div class="studio-stepper" aria-label="Navegar entre projetos">
+              <button type="button" id="btn-prev-project" class="stepper-btn" title="Projeto anterior (Seta Esquerda)" aria-label="Projeto anterior">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <span id="stepper-counter" class="stepper-counter">01 / 12</span>
+              <button type="button" id="btn-next-project" class="stepper-btn" title="Próximo projeto (Seta Direita)" aria-label="Próximo projeto">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
 
+        <!-- Sub-barra de Categorias -->
+        <div id="studio-cats" class="studio-cats" aria-label="Filtrar por tema"></div>
+
+        <!-- Palco 2 Colunas: Menu Lateral + Viewport Cinema -->
+        <div class="studio-shell">
+          <aside class="studio-rail" aria-label="Lista de projetos disponíveis">
+            <div class="studio-rail__head">
+              <span id="rail-heading-label">MAPAS INTERATIVOS</span>
+              <span id="rail-count-label">12 itens</span>
+            </div>
+            <div id="studio-rail-list" class="studio-rail__list"></div>
+          </aside>
+
+          <div id="studio-viewport" class="studio-viewport">
+            <!-- Barra Superior em Vidro Fosco do Projeto Ativo -->
+            <div class="viewport-toolbar">
+              <div class="viewport-toolbar__info">
+                <div class="viewport-toolbar__top">
+                  <span id="vp-code" class="viewport-code">MAP-01</span>
+                  <span id="vp-type" class="viewport-type-tag">Mapa Interativo · Energia</span>
+                  <span id="vp-status-pill" class="status-pill status-pill--lg"></span>
+                </div>
+                <h3 id="vp-title" class="viewport-title">Mapa Geoelétrico do Piauí</h3>
+              </div>
+
+              <div class="viewport-actions">
+                <!-- Controles exclusivos para alternar projeto DENTRO do modo Tela Cheia -->
+                <div class="fs-nav-group">
+                  <button type="button" id="btn-fs-prev" class="stepper-btn" title="Projeto anterior" aria-label="Projeto anterior em tela cheia">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <select id="fs-project-select" class="fs-select" aria-label="Selecionar projeto em tela cheia"></select>
+                  <button type="button" id="btn-fs-next" class="stepper-btn" title="Próximo projeto" aria-label="Próximo projeto em tela cheia">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+
+                <button type="button" id="btn-copy-link" class="tool-btn" title="Copiar link original do projeto">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span id="btn-copy-label">Copiar Link</span>
+                </button>
+
+                <button type="button" id="btn-share-project" class="tool-btn" title="Compartilhar projeto">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+                  Compartilhar
+                </button>
+
+                <a id="btn-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="tool-btn" hidden title="Ver código-fonte no GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+                  GitHub
+                </a>
+
+                <a id="btn-open-original" href="#" target="_blank" rel="noopener noreferrer" class="tool-btn" title="Abrir link original em nova aba">
+                  Abrir Original ↗
+                </a>
+
+                <button type="button" id="btn-fullscreen" class="tool-btn tool-btn--primary" title="Alternar Tela Cheia">
+                  <svg id="icon-fs-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  <svg id="icon-fs-compress" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="display:none;"><path d="M4 14h6v6m10-10h-6V4m0 16v-6h6M10 4v6H4"/></svg>
+                  <span id="btn-fs-label">Tela Cheia</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Área do Iframe Interativo -->
+            <div class="viewport-frame-wrap">
+              <div id="viewport-loader" class="viewport-loader">
+                <div class="loader-spinner" aria-hidden="true"></div>
+                <span id="viewport-loader-text">Carregando Mapa Geoelétrico do Piauí...</span>
+              </div>
+
+              <div id="viewport-external" class="viewport-external" hidden>
+                <div class="viewport-external__card">
+                  <span class="viewport-code" id="ext-code">REF-01</span>
+                  <h3 id="ext-title">Portal Externo Oficial</h3>
+                  <p id="ext-desc">Por política de segurança do domínio oficial (gov.br), este portal abre diretamente em sua página oficial.</p>
+                  <div class="viewport-external__actions">
+                    <a id="ext-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="mag-btn mag-btn--amber">
+                      Acessar Portal Oficial ↗
+                    </a>
+                    <button type="button" id="ext-copy-btn" class="tool-btn">Copiar Link Original</button>
+                  </div>
+                </div>
+              </div>
+
+              <iframe
+                id="studio-iframe"
+                class="viewport-iframe"
+                title="Visualizador interativo de projetos digitais da SUMER"
+                src=""
+                allowfullscreen
+                loading="eager"
+              ></iframe>
+            </div>
+
+            <!-- Contexto, Descrição e Ficha Técnica do Projeto Ativo -->
+            <div class="viewport-context">
+              <div>
+                <p id="vp-description" class="viewport-desc"></p>
+              </div>
+              <div class="viewport-specs">
+                <div class="spec-cell">
+                  <span>Escopo Territorial</span>
+                  <strong id="vp-scope">—</strong>
+                </div>
+                <div class="spec-cell">
+                  <span>Tecnologia / Fonte</span>
+                  <strong id="vp-tech">—</strong>
+                </div>
+                <div class="spec-cell">
+                  <span>Responsável</span>
+                  <strong id="vp-responsible">—</strong>
+                </div>
+                <div class="spec-cell">
+                  <span>Atualização &amp; Avanço</span>
+                  <strong id="vp-updated">—</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galeria Visual Exclusiva dos 12 Mapas (Máxima Visibilidade!) -->
+        <div class="maps-gallery-head">
+          <h3>Acervo Completo de Mapas Interativos (12 WebGIS)</h3>
+          <span>Clique em qualquer mapa para carregar no estúdio ou abrir direto em tela cheia</span>
+        </div>
+        <div id="maps-gallery" class="maps-gallery"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. BENTO GRID ARQUITETURAL — PAINÉIS POWER BI, PORTAIS & REFERÊNCIAS
+         ======================================================================= -->
+    <section id="paineis-bi" class="bento-section" data-dark-zone>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow eyebrow--dark">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              OBSERVATÓRIO DE DADOS, REGULATÓRIO &amp; BI
+            </div>
+            <h2 class="section-title">
+              Painéis Power BI. <span class="section-title__muted">Portais e Sistemas.</span>
+            </h2>
+            <p class="section-sub">
+              Dashboards analíticos interativos, plataformas regulatórias em código aberto e referências nacionais que complementam os mapas geoespaciais da superintendência.
+            </p>
+          </div>
+
+          <div class="bento-kpis" aria-label="Resumo dos painéis e sistemas">
+            <div class="bento-kpi"><strong>05</strong>Painéis Power BI</div>
+            <div class="bento-kpi"><strong>03</strong>Portais Web SUMER</div>
+            <div class="bento-kpi"><strong>01</strong>Diretriz MME</div>
+          </div>
+        </div>
+
+        <div id="bento-bi-grid" class="bento-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. PAINEL DE ACOMPANHAMENTO & STATUS DOS PROJETOS (CLARO)
+         ======================================================================= -->
+    <section id="acompanhamento" class="tracker-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              GOVERNANÇA &amp; PORTFÓLIO DIGITAL
+            </div>
+            <h2 class="section-title section-title--light">
+              Acompanhamento de Status. <span class="section-title__muted">Todas as entregas.</span>
+            </h2>
+            <p class="section-sub section-sub--light">
+              Consulte a situação atual de cada projeto — concluído, atualização contínua, em andamento, em construção ou pausado — e acesse, copie o link ou compartilhe em um clique.
+            </p>
+          </div>
+        </div>
+
+        <div id="status-summary-grid" class="status-summary-grid"></div>
+
+        <div class="tracker-toolbar">
+          <div class="tracker-filters" id="tracker-type-filters">
+            <button type="button" class="light-pill is-active" data-type="todos">Todos (21)</button>
+            <button type="button" class="light-pill" data-type="mapa">Mapas Interativos (12)</button>
+            <button type="button" class="light-pill" data-type="powerbi">Power BI (5)</button>
+            <button type="button" class="light-pill" data-type="portal">Portais &amp; Referências (4)</button>
+          </div>
+
+          <div class="tracker-search">
+            <input type="search" id="tracker-search-input" placeholder="Filtrar por nome, tema ou status..." aria-label="Filtrar tabela de acompanhamento">
+          </div>
+        </div>
+
+        <div class="tracker-table-wrap">
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th>Projeto &amp; Escopo</th>
+                <th>Tipo / Tema</th>
+                <th>Status Atual</th>
+                <th>Avanço</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="tracker-note">
+          <span>
+            <strong>Gestão simplificada:</strong> para atualizar o status (<code>concluido</code>, <code>atualizacao_continua</code>, <code>em_andamento</code>, <code>em_construcao</code> ou <code>pausado</code>), descrição ou progresso de qualquer projeto, edite apenas o arquivo <code>data/projects.js</code>.
+          </span>
+          <span id="tracker-showing-count" style="font-family:var(--font-mono);font-size:0.72rem;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. PANORAMA ENERGÉTICO OFICIAL (BEEPI 2025 / SUMER) & 4 PILARES
+         ======================================================================= -->
+    <section id="panorama-energia" class="energy-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              DADOS OFICIAIS · BEEPI 2025 &amp; PEEPI
+            </div>
+            <h2 class="section-title section-title--light">
+              Protagonismo Renovável. <span class="section-title__muted">Base para decisões de Estado.</span>
+            </h2>
+            <p class="section-sub section-sub--light">
+              Indicadores consolidados pelo Balanço Energético do Estado do Piauí (BEEPI 2025) e pelo Planejamento Eletroenergético (PEEPI), que fundamentam os projetos digitais da SUMER.
+            </p>
+          </div>
+        </div>
+
+        <div id="energy-cards" class="energy-cards"></div>
+
+        <div class="energy-split">
+          <div class="compare-panel">
+            <div>
+              <div class="eyebrow eyebrow--dark" style="margin-bottom:10px;">PIAUÍ × BRASIL · BEEPI 2025</div>
+              <h3>Em renovabilidade, o Piauí lidera.</h3>
+              <p>Comparativo oficial entre os indicadores energéticos estaduais e a média nacional (exercício 2024 / projeção 2030).</p>
+            </div>
+
+            <div class="compare-bars">
+              <div>
+                <div class="compare-row__head">
+                  <span>Matriz Elétrica Renovável</span>
+                  <strong>PI 99,76%</strong>
+                </div>
+                <div class="compare-track"><div class="compare-fill-pi" style="width:99.76%"></div></div>
+                <div class="compare-row__sub"><span>Piauí: 99,76%</span><span>Média Brasil: 88,00%</span></div>
+              </div>
+
+              <div>
+                <div class="compare-row__head">
+                  <span>Renovabilidade da Oferta Total (OTE)</span>
+                  <strong>PI 70,81%</strong>
+                </div>
+                <div class="compare-track"><div class="compare-fill-pi" style="width:70.81%"></div></div>
+                <div class="compare-row__sub"><span>Projeção PI 2030: ~90%</span><span>Média Brasil: 50,01%</span></div>
+              </div>
+
+              <div>
+                <div class="compare-row__head">
+                  <span>Suficiência Energética</span>
+                  <strong>PI 107%</strong>
+                </div>
+                <div class="compare-track"><div class="compare-fill-pi" style="width:100%"></div></div>
+                <div class="compare-row__sub"><span>Exportador líquido desde 2016</span><span>Média Brasil: ~100%</span></div>
+              </div>
+
+              <div>
+                <div class="compare-row__head">
+                  <span>Crescimento da Capacidade Instalada</span>
+                  <strong>PI +23%</strong>
+                </div>
+                <div class="compare-track"><div class="compare-fill-pi" style="width:82%"></div></div>
+                <div class="compare-row__sub"><span>Expansão eólica &amp; solar FV</span><span>Média Brasil: +8%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pillars-grid" class="pillars-grid"></div>
+        </div>
+
+        <!-- Estrutura e Equipe Técnica da SUMER -->
+        <div class="team-band">
+          <div class="team-band__head">
+            <div>
+              <span class="eyebrow" style="margin-bottom:6px;">ORGANOGRAMA &amp; CORPO TÉCNICO</span>
+              <h3>Equipe SUMER / SEPLAN-PI</h3>
+            </div>
+            <span class="team-band__note">Superintendência · Diretoria · Gerências · Coordenações e Analistas</span>
+          </div>
+          <div id="team-units-grid" class="team-units-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. NA MÍDIA: NOTÍCIAS REAIS (FOTOS EVENTOS) & ENTREVISTAS EM VÍDEO
+         ======================================================================= -->
+    <section id="midia-noticias" class="news-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              ATUAÇÃO INSTITUCIONAL · AGENDA &amp; IMPRENSA
+            </div>
+            <h2 class="section-title section-title--light">
+              SUMER na Mídia. <span class="section-title__muted">Eventos, parcerias e entregas.</span>
+            </h2>
+            <p class="section-sub section-sub--light">
+              Cobertura em portais estaduais, imprensa especializada e fontes oficiais de Sergipe sobre os Observatórios, a parceria Piauí–Sergipe e a atuação da equipe da SUMER/SEPLAN-PI.
+            </p>
+          </div>
+
+          <div id="news-filters" class="news-filters" aria-label="Filtrar notícias por tema">
+            <button type="button" class="light-pill is-active" data-news-cat="todas">Todas (13)</button>
+            <button type="button" class="light-pill" data-news-cat="sergipe">Parceria Sergipe (4)</button>
+            <button type="button" class="light-pill" data-news-cat="observatorio">Observatórios &amp; Mapas (3)</button>
+            <button type="button" class="light-pill" data-news-cat="equipe">Equipe &amp; Energia (4)</button>
+            <button type="button" class="light-pill" data-news-cat="mineracao">Mineração (2)</button>
+          </div>
+        </div>
+
+        <div id="news-lead-container"></div>
+        <div id="news-grid" class="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- Entrevistas e Painéis em Vídeo -->
+    <section id="midia-videos" class="videos-section" data-dark-zone>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow eyebrow--dark">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              ENTREVISTAS &amp; PAINÉIS EM VÍDEO
+            </div>
+            <h2 class="section-title">
+              Voz da Superintendência. <span class="section-title__muted">Entrevistas e debates.</span>
+            </h2>
+            <p class="section-sub">
+              Assista às entrevistas, reportagens de TV e painéis com Bruno Casanova, Gabriela Rodrigues, Hizadora Lima, Thaís Araripe e equipe sobre os mapas interativos, a parceria com Sergipe, energia renovável e mineração sustentável.
+            </p>
+          </div>
+        </div>
+
+        <div id="videos-grid" class="videos-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       8. RODAPÉ MONUMENTAL INSTITUCIONAL
+       ========================================================================= -->
+  <footer class="site-footer" data-dark-zone>
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logos">
+            <img src="assets/logos/logo-governo-piaui-white.svg" alt="Governo do Estado do Piauí">
+            <span class="logo-divider" aria-hidden="true"></span>
+            <img src="assets/logos/logo-sumer-white.svg" alt="SUMER — Superintendência de Mineração e Energias Renováveis">
+          </div>
+          <p class="footer-desc">
+            A Superintendência de Mineração e Energias Renováveis (SUMER), vinculada à Secretaria de Estado do Planejamento do Piauí (SEPLAN-PI), atua como núcleo técnico-estratégico para gerar inteligência territorial, transparência de dados e políticas públicas sustentáveis.
+          </p>
+          <div class="footer-leadership">
+            SEPLAN-PI · Lei Estadual nº 8.369/2024 · Compromissos CG-019 · CG-143 · CG-152 · CG-155
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#estudio-mapas">Mapas Interativos (12)</a></li>
+            <li><a href="#paineis-bi">Painéis Power BI &amp; Portais</a></li>
+            <li><a href="#acompanhamento">Acompanhamento de Status</a></li>
+            <li><a href="#panorama-energia">Panorama Energético (BEEPI)</a></li>
+            <li><a href="#midia-noticias">Notícias &amp; Entrevistas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ecossistema Oficial</h4>
+          <ul>
+            <li><a href="https://www.seplan.pi.gov.br/" target="_blank" rel="noopener noreferrer">Site da SEPLAN-PI ↗</a></li>
+            <li><a href="https://dados.pi.gov.br/" target="_blank" rel="noopener noreferrer">Observatório dadosPI ↗</a></li>
+            <li><a href="https://sumer-seplan.github.io/PEEPI_site/" target="_blank" rel="noopener noreferrer">Portal PEEPI Piauí ↗</a></li>
+            <li><a href="https://sumer-seplan.github.io/ambiente_regulatorio/" target="_blank" rel="noopener noreferrer">Ambiente Regulatório ↗</a></li>
+            <li><a href="https://github.com/SUMER-SEPLAN" target="_blank" rel="noopener noreferrer">GitHub SUMER-SEPLAN ↗</a></li>
+            <li><a href="https://www.pi.gov.br/" target="_blank" rel="noopener noreferrer">Governo do Estado do Piauí ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>© Governo do Estado do Piauí · SEPLAN-PI / SUMER — Projetos Digitais</span>
+        <span>Dados Abertos · WebGIS · Power BI · Inteligência Territorial</span>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="footer-wordmark" aria-hidden="true">SUMER · PIAUÍ</div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAIS (COMPARTILHAMENTO & VÍDEO THEATER) + TOAST
+       ========================================================================= -->
+  <div id="share-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="share-modal-title">Compartilhar Projeto</h3>
+        <button type="button" class="modal-close" data-close-modal="share-modal" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="share-field">
+          <label for="share-original-url">Link Original do Projeto</label>
+          <div class="share-input-row">
+            <input type="text" id="share-original-url" readonly>
+            <button type="button" id="share-copy-original" class="tool-btn tool-btn--primary">Copiar</button>
+          </div>
+        </div>
+
+        <div class="share-field">
+          <label for="share-portal-url">Link Direto neste Portal (abre selecionado)</label>
+          <div class="share-input-row">
+            <input type="text" id="share-portal-url" readonly>
+            <button type="button" id="share-copy-portal" class="tool-btn">Copiar</button>
+          </div>
+        </div>
+
+        <div class="share-channels">
+          <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="tool-btn" style="justify-content:center;">WhatsApp ↗</a>
+          <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="tool-btn" style="justify-content:center;">LinkedIn ↗</a>
+          <button type="button" id="share-native" class="tool-btn" style="justify-content:center;">Mais opções</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="video-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-box modal-box--video">
+      <div class="modal-head">
+        <h3 id="video-modal-title">Entrevista SUMER</h3>
+        <button type="button" class="modal-close" data-close-modal="video-modal" aria-label="Fechar vídeo">×</button>
+      </div>
+      <div class="video-embed-wrap">
+        <iframe
+          id="video-modal-iframe"
+          title="Player de vídeo do YouTube"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span id="toast-message">Link copiado!</span>
+  </div>
+
+  <script src="data/projects.js"></script>
+  <script src="js/hero-grid.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
